@@ -97,6 +97,15 @@
             updatePositionIndex($(row).closest(".subform_repeater_container"), o);
         }
         
+        // Themes like DX X-Admin hide validators by CSS and show them only once on page load:
+        // show the ones of this row the same way (moved to the front of the label)
+        $(row).find(".form-cell-validator, .subform-cell-validator").each(function(){
+            if ($(this).css("display") === "none") {
+                $(this).parent().prepend($(this));
+                $(this).show();
+            }
+        });
+        
         $(row).find("a.repeater-collapsible").click(function(){
             if ($(row).hasClass("collapsed-row")) {
                 expandRow(row, o);
